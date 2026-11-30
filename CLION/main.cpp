@@ -18,15 +18,14 @@ class Student {
 
 class Queue {
 private:
-    std::vector<Student> students;
+    std::vector<Student*> students;
 public:
     bool addStudent(Student *student) {
-        students.push_back(*student);
+        students.push_back(student);
         return true;
     };
-    Student newStudent() {
+    Student* getStudent() {
         return students.front();
-
     };
 };
 
@@ -51,7 +50,7 @@ int main() {
 
             students.addStudent(new Student(name,age));
         }else if (decision == 2) {
-
+            std::cout << students.getStudent();
         }
     }while (decision != 0);
 }

@@ -2,6 +2,8 @@
 #include <limits>
 #include <vector>
 
+long long counter = 0;
+
 class Stack{
     private:
         std::vector<int> stack;
@@ -55,6 +57,7 @@ void moveDisk(Stack *source, Stack *destination, char fromName, char toName){
     if(destination->toStack(disk)){
         source->takeFromStack();
         std::cout << "Move disk " << disk << " from " << fromName << " to " << toName << '\n';
+        counter++;
     }
 }
 
@@ -89,6 +92,8 @@ int main() {
     }
 
     solveHanoi(diskCount, stackA, stackC, stackB, 'A', 'C', 'B');
+
+    std::cout << "Total moves: " << counter << '\n';
 
     delete stackA;
     delete stackB;

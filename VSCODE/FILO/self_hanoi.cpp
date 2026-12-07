@@ -1,0 +1,47 @@
+#include <iostream>
+
+class Stack{
+    private:
+        int stack[11];
+    public:
+        Stack(){
+            stack[0] = 0;
+        }
+
+        bool isEmpty(){
+            if(stack[0] == 0){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        bool isFull(){
+            if(stack[0] == 10){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        int whatIsOnTop(){
+            if(!isEmpty()) return stack[0]; else return -1;
+        }
+        int takeFromStack(){
+            if(!isEmpty()){
+                stack[0]--;
+                return stack[0+1];
+            } else return -1;
+        }
+        bool toStack;
+};
+
+int main() {
+    Stack *stack1 = new Stack();
+    Stack *stack2 = new Stack();
+    Stack *stack3 = new Stack();
+
+
+
+    return 0;
+}

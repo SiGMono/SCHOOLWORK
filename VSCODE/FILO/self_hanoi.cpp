@@ -1,11 +1,12 @@
 #include <iostream>
+#include <vector>
 
 class Stack{
     private:
-        int stack[11];
+        std::vector<int> stack;
     public:
         Stack(){
-            stack[0] = 0;
+            stack.resize(11, 0);
         }
 
         bool isEmpty(){
@@ -25,7 +26,7 @@ class Stack{
             }
         }
         int whatIsOnTop(){
-            if(!isEmpty()) return stack[0]; else return -1;
+            if(!isEmpty()) return stack[stack[0]]; else return -1;
         }
         int takeFromStack(){
             if(!isEmpty()){
@@ -50,12 +51,52 @@ class Stack{
         }
 };
 
+void moveDisk(Stack *source, Stack *destination, char fromName, char toName){
+    int disk = source->whatIsOnTop();
+    if(destination->toStack(disk)){
+        source->takeFromStack();
+        std::cout << "Move disk " << disk << " from " << fromName
+                  << " to " << toName << '\n';
+    }
+}
+
+void solveHanoi(int count, Stack *source, Stack *destination, Stack *auxiliary,
+                char sourceName, char destinationName, char auxiliaryName){
+    if(count == 0){
+        return;
+    }
+
+    solveHanoi(count - 1, source, auxiliary, destination,
+               sourceName, auxiliaryName, destinationName);
+    moveDisk(source, destination, sourceName, destinationName);
+    solveHanoi(count - 1, auxiliary, destination, source,
+               auxiliaryName, destinationName, sourceName);
+}
+
 int main() {
     Stack *stackA = new Stack();
     Stack *stackB = new Stack();
     Stack *stackC = new Stack();
 
-    
+    int diskCount;
+    std::cout << "Enter the number of disks: ";
+    if(!(std::cin >> diskCount) || diskCount <= 0 || diskCount > 10){
+        std::cerr << "Please enter a whole number between 1 and 10.\n";
+        delete stackA;
+        delete stackB;
+        delete stackC;
+        return 1;
+    }
+
+    for(int disk = diskCount; disk >= 1; disk--){
+        stackA->toStack(disk);
+    }
+
+    solveHanoi(diskCount, stackA, stackC, stackB, 'A', 'C', 'B');
+
+    delete stackA;
+    delete stackB;
+    delete stackC;
 
     return 0;
 }

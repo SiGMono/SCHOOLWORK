@@ -51,11 +51,11 @@ class Stack{
 };
 
 int main() {
-    Stack *stack1 = new Stack();
-    Stack *stack2 = new Stack();
-    Stack *stack3 = new Stack();
+    Stack *stackA = new Stack();
+    Stack *stackB = new Stack();
+    Stack *stackC = new Stack();
 
-
+    
 
     return 0;
 }

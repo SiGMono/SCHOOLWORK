@@ -30,10 +30,24 @@ class Stack{
         int takeFromStack(){
             if(!isEmpty()){
                 stack[0]--;
-                return stack[0+1];
+                return stack[stack[0]+1];
             } else return -1;
         }
-        bool toStack;
+        bool toStack(int element){
+            if(!isFull()){
+                if(isEmpty()){
+                    stack[0]++;
+                    stack[stack[0]] = element;
+                    return true;
+                }else{
+                    if(whatIsOnTop() > element){
+                        stack[0]++;
+                        stack[stack[0]] = element;
+                        return true;
+                    } else return false;
+                }
+            } else return false;
+        }
 };
 
 int main() {

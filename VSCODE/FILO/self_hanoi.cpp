@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <vector>
 
 class Stack{
@@ -6,7 +7,7 @@ class Stack{
         std::vector<int> stack;
     public:
         Stack(){
-            stack.resize(11, 0);
+            stack.push_back(0);
         }
 
         bool isEmpty(){
@@ -18,32 +19,30 @@ class Stack{
             }
         }
         bool isFull(){
-            if(stack[0] == 10){
-                return true;
-            }
-            else{
-                return false;
-            }
+            return stack[0] == std::numeric_limits<int>::max()
+                || stack.size() >= stack.max_size();
         }
         int whatIsOnTop(){
             if(!isEmpty()) return stack[stack[0]]; else return -1;
         }
         int takeFromStack(){
             if(!isEmpty()){
+                int element = stack.back();
+                stack.pop_back();
                 stack[0]--;
-                return stack[stack[0]+1];
+                return element;
             } else return -1;
         }
         bool toStack(int element){
             if(!isFull()){
                 if(isEmpty()){
+                    stack.push_back(element);
                     stack[0]++;
-                    stack[stack[0]] = element;
                     return true;
                 }else{
                     if(whatIsOnTop() > element){
+                        stack.push_back(element);
                         stack[0]++;
-                        stack[stack[0]] = element;
                         return true;
                     } else return false;
                 }
@@ -55,8 +54,7 @@ void moveDisk(Stack *source, Stack *destination, char fromName, char toName){
     int disk = source->whatIsOnTop();
     if(destination->toStack(disk)){
         source->takeFromStack();
-        std::cout << "Move disk " << disk << " from " << fromName
-                  << " to " << toName << '\n';
+        std::cout << "Move disk " << disk << " from " << fromName << " to " << toName << '\n';
     }
 }
 
@@ -66,11 +64,9 @@ void solveHanoi(int count, Stack *source, Stack *destination, Stack *auxiliary,
         return;
     }
 
-    solveHanoi(count - 1, source, auxiliary, destination,
-               sourceName, auxiliaryName, destinationName);
+    solveHanoi(count - 1, source, auxiliary, destination, sourceName, auxiliaryName, destinationName);
     moveDisk(source, destination, sourceName, destinationName);
-    solveHanoi(count - 1, auxiliary, destination, source,
-               auxiliaryName, destinationName, sourceName);
+    solveHanoi(count - 1, auxiliary, destination, source, auxiliaryName, destinationName, sourceName);
 }
 
 int main() {
@@ -80,8 +76,8 @@ int main() {
 
     int diskCount;
     std::cout << "Enter the number of disks: ";
-    if(!(std::cin >> diskCount) || diskCount <= 0 || diskCount > 10){
-        std::cerr << "Please enter a whole number between 1 and 10.\n";
+    if(!(std::cin >> diskCount) || diskCount <= 0){
+        std::cerr << "Please enter a positive whole number that fits in an int.\n";
         delete stackA;
         delete stackB;
         delete stackC;

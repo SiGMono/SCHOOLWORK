@@ -86,7 +86,22 @@ void swapRef(int &a, int &b) {
     b = tmp;
 }
 
-int main() {
+// Testy
+bool testWSK(){
+    int a1 = 10;
+    int a2 = 20;
+    swapWsk(&a1, &a2);
+    if(a1 == 20 && a2 == 10) return true; else return false;
+}
+
+bool testREF(){
+    int a1 = 10;
+    int a2 = 20;
+    swapRef(a1, a2);
+    if(a1 == 20 && a2 == 10) return true; else return false;
+}
+
+int main() {/*
     // Początkowe wartości zmiennych.
     int x = 1, y = 2;
 
@@ -98,6 +113,10 @@ int main() {
 
     // Wyświetlenie końcowych wartości obu zmiennych.
     printf("x=%d y=%d\n", x, y);
+    */
+    if(testWSK()) std::cout<<"Test OK"; else std::cout<<"Test FAIL";
+    std::cout<<"\n";
+    if(testREF()) std::cout<<"Test OK"; else std::cout<<"Test FAIL";
     return 0;
 }
 ```

@@ -65,8 +65,41 @@ Stwórz dowolną funkcję i napisz do niej testy jednostkowe.
 
 ### Kod źródłowy programu
 ```CPP
-//tu wklej kod który stworzyłeś(aś) w zadaniu
+#include <iostream>
 
+// Zamienia wartości dwóch zmiennych za pomocą wskaźników.
+void swapWsk(int *a, int *b) {
+    // Zapamiętanie pierwszej wartości pozwala uniknąć utraty danych.
+    int tmp = *a;
+    // Zapisanie wartości zmiennej wskazywanej przez b pod adresem a.
+    *a = *b;
+    // Przeniesienie zapamiętanej wartości pod adres b.
+    *b = tmp;
+}
+
+// Zamienia wartości dwóch zmiennych za pomocą referencji.
+void swapRef(int &a, int &b) {
+    // Tymczasowa zmienna przechowuje pierwszą wartość.
+    int tmp = a;
+    // Referencje działają bezpośrednio na przekazanych zmiennych.
+    a = b;
+    b = tmp;
+}
+
+int main() {
+    // Początkowe wartości zmiennych.
+    int x = 1, y = 2;
+
+    // Przekazanie adresów zmiennych do funkcji używającej wskaźników.
+    swapWsk(&x, &y);
+
+    // Przekazanie zmiennych bezpośrednio do funkcji używającej referencji.
+    swapRef(x, y);
+
+    // Wyświetlenie końcowych wartości obu zmiennych.
+    printf("x=%d y=%d\n", x, y);
+    return 0;
+}
 ```
 ## Przesłanie pliku do oceny:
 

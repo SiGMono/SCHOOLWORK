@@ -19,6 +19,14 @@ void swapRef(int &a, int &b) {
     b = tmp;
 }
 
+// Testy
+bool test(){
+    int a1 = 10;
+    int a2 = 20;
+    swapWsk(&a1, &a2);
+    (a1 == 20 && a2 == 10) ? true : false;
+}
+
 int main() {
     // Początkowe wartości zmiennych.
     int x = 1, y = 2;
